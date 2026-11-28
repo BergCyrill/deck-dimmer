@@ -1,0 +1,19 @@
+version: "1.0"
+custom_severities:
+- detector: Base64Content
+  severity: low
+fileignoreconfig:
+- filename: flake.lock
+  ignore_detectors: ["filecontent"]
+- filename: go.sum
+  ignore_detectors: ["filecontent"]
+- filename: .envrc
+  ignore_detectors: ["filename"]
+allowed_patterns:
+- key
+- ".* talisman-ignore-line"
+- mail@example.com
+- kIOHID\w+Key
+- kCFTypeDictionary\w+CallBacks
+custom_patterns:
+- (?s)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4} # detect mail addresses in code - we do not want that and explicitly allow it

@@ -1,0 +1,17 @@
+# Local secrets
+.env
+.env.*
+
+# Build output
+/bin/
+
+# direnv / nix
+.direnv/
+result
+
+# Test output
+cover.out
+*.test
+
+.DS_Store
+.task/

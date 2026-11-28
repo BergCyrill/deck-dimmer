@@ -1,0 +1,23 @@
+version: "2"
+
+linters:
+  enable:
+    - errorlint
+    - gocritic
+    - misspell
+    - revive
+    - unconvert
+  settings:
+    revive:
+      rules:
+        # Ginkgo/Gomega are meant to be dot-imported in tests.
+        - name: dot-imports
+          arguments:
+            - allowed-packages:
+                - github.com/onsi/ginkgo/v2
+                - github.com/onsi/gomega
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
