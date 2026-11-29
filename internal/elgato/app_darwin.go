@@ -64,10 +64,18 @@ func (a App) Quit(ctx context.Context) error {
 
 // Launch starts the app in the background without activating it.
 func (a App) Launch(ctx context.Context) error {
-	if out, err := exec.CommandContext(ctx, "open", "-g", "-b", a.BundleID).CombinedOutput(); err != nil {
+	if out, err := exec.CommandContext(ctx, "open", LaunchArgs(a.BundleID)...).CombinedOutput(); err != nil {
 		return fmt.Errorf("open -b %s: %w: %s", a.BundleID, err, out)
 	}
 	return nil
+}
+
+// LaunchArgs returns the arguments for open(1) that start the app in the
+// background. `open -g` alone is not enough: the Stream Deck app activates
+// its own window shortly after start. The (undocumented) --runinbk flag,
+// which the app uses when started at login, keeps it in the background.
+func LaunchArgs(bundleID string) []string {
+	return []string{"-g", "-b", bundleID, "--args", "--runinbk"}
 }
 
 func (a App) waitGone(ctx context.Context) bool {
